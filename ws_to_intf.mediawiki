@@ -1,0 +1,9 @@
+==ws_to_intf==
+The feature branch purpose:
+* to modify WS layer and use interface 
+Expected benefits:
+* get rid of the Run-time type construction (slow? risky!)
+* it will be possible to use the compiler verify method calls "-CR"
+Expected downsides
+* interfaces don't have "default" implementation. So the "automatic" default call is lost (and MUST be re-published in some way, so WS could implement it)
+* a lot of rewriting
