@@ -3,6 +3,7 @@ The feature branch purpose:
 * to modify WS layer and use interface 
 Expected benefits:
 * get rid of the Run-time type construction (slow? risky!)
+* get rid of the RTTI use for the WS internals. 
 * it will be possible to use the compiler verify method calls "-CR"
 Expected downsides
 * interfaces don't have "default" implementation. So the "automatic" default call is lost (and MUST be re-published in some way, so WS could implement it)
