@@ -1,4 +1,4 @@
-==ws_to_intf==
+==Purpose==
 The feature branch purpose:
 * to modify WS layer and use interface 
 Expected benefits:
@@ -7,3 +7,4 @@ Expected benefits:
 Expected downsides
 * interfaces don't have "default" implementation. So the "automatic" default call is lost (and MUST be re-published in some way, so WS could implement it)
 * a lot of rewriting
+==Apporach==
