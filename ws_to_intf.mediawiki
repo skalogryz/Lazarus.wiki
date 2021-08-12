@@ -8,3 +8,4 @@ Expected downsides
 * interfaces don't have "default" implementation. So the "automatic" default call is lost (and MUST be re-published in some way, so WS could implement it)
 * a lot of rewriting
 ==Apporach==
+The LCL code interfaces to the underlying widgetset via "WidgetSetClass" variable.
