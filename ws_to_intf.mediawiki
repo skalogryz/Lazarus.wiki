@@ -28,5 +28,13 @@ The current code typecasts "WidgetSetClass" property to a desired type and calls
 Since the class is created in runtype no type checking is possible on enforced.
 
 The type casting however, doesn't work for an interface. Instead QueryInterface() method needs to be used to identify if the interface is supported 
+
+This won't work:
+ TWSButtonClass(WidgetSetClass).SetShortCut(Self, FShortCut, FShortCutKey2)
+Instead it should be 
+ (WidgetSetClass as TWSButtonClass).SetShortCut(Self, FShortCut, FShortCutKey2)
+only in this case the proper interface is returned. (The interface inheritance doesn't help)
+
+
 ==Glossary==
 * Widgetset - The layer that implements calls to the an actual system API that's used to manipulate the user interface controls. 
