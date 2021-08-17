@@ -22,5 +22,11 @@ The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a 
 :* this is needed in order to Register the default class (in case WS doesn't implement it)
 :* this is helpful to allow "default" implementation methods to stay available as public class methods of TWSxxx, without need of additional declarations
 :* this also requires TWSxxxClass to be declared prior to the corresponding TWSxxx class.
+===LCL Changes===
+Unfortunately the changes are undesired, but necessary.
+The current code typecasts "WidgetSetClass" property to a desired type and calls the method directly.
+Since the class is created in runtype no type checking is possible on enforced.
+
+The type casting however, doesn't work for an interface. Instead QueryInterface() method needs to be used to identify if the interface is supported 
 ==Glossary==
 * Widgetset - The layer that implements calls to the an actual system API that's used to manipulate the user interface controls. 
