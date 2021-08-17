@@ -43,5 +43,7 @@ Introducing of a wrapper function
 is not allowed by the compiler:
  Error: overloaded identifier "TWSButtonClass" isn't a function
 
+Additional note. The safe interface type casting is also, as "as" and "is" operators trigger '''QueryInterface()''' method.
+
 ==Glossary==
 * Widgetset - The layer that implements calls to the an actual system API that's used to manipulate the user interface controls. 
