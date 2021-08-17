@@ -33,7 +33,7 @@ This won't work:
  TWSButtonClass(WidgetSetClass).SetShortCut(Self, FShortCut, FShortCutKey2)
 Instead it should be 
  (WidgetSetClass as TWSButtonClass).SetShortCut(Self, FShortCut, FShortCutKey2)
-only in this case the proper interface is returned. (The interface inheritance doesn't help)
+only in this case the proper interface is returned. The interface inheritance '''TWSButtoClass''' is an descendant from '''TWSLCLComponentClass''' the (type of '''WidgetSetClass''' property) doesn't help.
 
 
 ==Glossary==
