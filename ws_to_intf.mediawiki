@@ -35,6 +35,13 @@ Instead it should be
  (WidgetSetClass as TWSButtonClass).SetShortCut(Self, FShortCut, FShortCutKey2)
 only in this case the proper interface is returned. The interface inheritance '''TWSButtoClass''' is an descendant from '''TWSLCLComponentClass''' the (type of '''WidgetSetClass''' property) doesn't help.
 
+Introducing of a wrapper function
+ function TWSButtonClass(c: TWSLCLComponentClass): TWSButtonClass;
+ begin
+   Result := c as TWSLCLComponentClass;
+ end;
+is not allowed by the compiler:
+ Error: overloaded identifier "TWSButtonClass" isn't a function
 
 ==Glossary==
 * Widgetset - The layer that implements calls to the an actual system API that's used to manipulate the user interface controls. 
