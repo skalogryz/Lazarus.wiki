@@ -41,7 +41,17 @@ Introducing of a wrapper function with the name matching the class. (and thus hi
    Result := c as TWSLCLComponentClass;
  end;
 is not allowed by the compiler:
- Error: overloaded identifier "TWSButtonClass" isn't a function
+ Error: overloaded identifier "TWSButtonClass" isn't a function. 
+Some types are also used directly (not as a type casting):
+  TMemoStrings = class(TStrings)
+  private
+    FMemo: TCustomMemo;
+    FMemoWidgetClass: TWSCustomMemoClass;
+  protected
+    function Get(Index: Integer): String; override;
+    function GetCount: Integer; override;
+
+
 
 Instead the a function with the typename-like functions can be used
  function WSButtonClass(c: TWSLCLComponentClass): TWSButtonClass;
