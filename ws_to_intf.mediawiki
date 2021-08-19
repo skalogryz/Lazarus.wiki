@@ -1,3 +1,4 @@
+  TWin32WSWinControl = class(TWSWinControl)
 ==Purpose==
 The feature branch purpose:
 * to modify WS layer and use interface 
@@ -24,6 +25,15 @@ The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a 
 :* this also requires TWSxxxClass to be declared prior to the corresponding TWSxxx class.
 ===WS Changes===
 * WSLCLClasses_Intf unit must be used, instead of WSLCLClasses
+
+* WS-specific implementation classes should have their own hierarchy (where applicable). They should not inherit from any WS-classes except for TWSLCLComponentClass or TWSControl should be the base class)
+* WS-specific implementation classes should implement the interfaces (defined by WSxxxClass interfaces)
+ TWin32WSWinControl    = class(TWin32WSControl)
+ TWin32WSWinControl    = class({$ifndef wsintf}TWin32WSControl {$else}TWSWinControl, TWSWinControlClass)
+ TWin32WSButtonControl = class({$ifndef wsintf}TWSButtonControl{$else}TWin32WSWinControl, TWSButtonControlClass{$endif})
+ TWin32WSButton        = class({$ifndef wsintf}TWSButton       {$else}TWin32WSButtonControl, TWSButtonClass{$endif})
+ TWin32WSBitBtn        = class({$ifndef wsintf}TWSBitBtn       {$else}TWin32WSButton, TWSBitBtnClass{$endif})
+
 * For the overridden methods With the actual WS implementation specific inheritance, it is not longer needed to call a specific class method.  The regular inheritance must be used, where applicable
  
  imptype procedure TWin32WSCustomListView.SetFont(const AWinControl: TWinControl; const AFont: TFont);
