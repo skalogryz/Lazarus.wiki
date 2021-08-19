@@ -116,7 +116,22 @@ In order to minimize the code changes and have the existing and the new function
 * wsintf - the compile time definition, indicating if WS are implemented via interfaces
 * '''imptype''' - the implementation type. Which defines if a method should be a '''class''' method or a regular method 
 * '''impsection''' - defines in what section '''public''' or '''published''' the methods should be declared
+Using the decorations the code looks like this:
+ 
+ TWin32WSBitBtn = class({$ifndef wsintf}TWSBitBtn{$else}TWin32WSButton, TWSBitBtnClass{$endif})
+ impsection
+   imptype function CreateHandle(const AWinControl: TWinControl;
+         const AParams: TCreateParams): HWND; override;
+   imptype procedure GetPreferredSize(const AWinControl: TWinControl;
+         var PreferredWidth, PreferredHeight: integer;
 
+without the decorations it would look like that
+ TWin32WSBitBtn = class({$ifndef wsintf}TWSBitBtn{$else}TWin32WSButton, TWSBitBtnClass{$endif})
+ {$ifndef wsintf}published{$else}public{$endif}
+   {$ifndef wsintf}class{$endif} function CreateHandle(const AWinControl: TWinControl;
+         const AParams: TCreateParams): HWND; override;
+   {$ifndef wsintf}class{$endif} procedure GetPreferredSize(const AWinControl: TWinControl;
+         var PreferredWidth, PreferredHeight: integer;
 ==Maintenance==
 * with the using interfaces - it is no longer possible to have a "default" implementation of a method. 
 :* thus any additional methods should be introduced as separate interfaces 
