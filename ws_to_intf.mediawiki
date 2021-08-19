@@ -39,9 +39,9 @@ The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a 
    {$endif}
   
 * if using WS interface methods the corresponding type casting (or using '''as''' operator) should be used. Explicit typecast might cause an issue
-
-  // previously it was TWSWinControlClass
-  if not WSWinControlClass(WindowInfo^.WinControl.WidgetSetClass).GetDoubleBuffered(WindowInfo^.WinControl) then
+ 
+ // previously it was TWSWinControlClass
+ if not WSWinControlClass(WindowInfo^.WinControl.WidgetSetClass).GetDoubleBuffered(WindowInfo^.WinControl) then
   
 
 * WS class registration must CREATE an instance of a class, instead of passing the type only. RegisterWSComponent() is accepting an interface
