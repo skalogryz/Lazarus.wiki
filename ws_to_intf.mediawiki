@@ -78,5 +78,3 @@ Additional note. The safe interface type casting is also, as "as" and "is" opera
 ==Considerations==
 ===Corba vs COM===
 Corba interfaces are might lightweight than COM, because they're don't have reference counting. However, Corba interfaces doesn't have a type resolving methods (implemented via QueryInteface() in COM). For the future extensions, it's better to use QueryInterface to safely check if a feature is being supported by WS class. Otherwise a similar functionality should be introduced anyway.
-==Glossary==
-* Widgetset - The layer that implements calls to the an actual system API that's used to manipulate the user interface controls. 
