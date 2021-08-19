@@ -1,4 +1,3 @@
-{{NOTOC}}
 ==Purpose==
 The feature branch purpose:
 * to modify WS layer and use interface 
