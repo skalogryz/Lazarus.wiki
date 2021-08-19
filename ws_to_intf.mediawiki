@@ -29,6 +29,7 @@ The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a 
 * WS-specific implementation classes should have their own hierarchy (where applicable). They should not inherit from any WS-classes except for TWSLCLComponentClass or TWSControl should be the base class)
 * WS-specific implementation classes should implement the interfaces (defined by WSxxxClass interfaces)
  TWin32WSWinControl    = class(TWin32WSControl)
+                               //              current                 using interfaces
  TWin32WSWinControl    = class({$ifndef wsintf}TWSWinControl   {$else}TWin32WSControl , TWSWinControlClass)
  TWin32WSButtonControl = class({$ifndef wsintf}TWSButtonControl{$else}TWin32WSWinControl, TWSButtonControlClass{$endif})
  TWin32WSButton        = class({$ifndef wsintf}TWSButton       {$else}TWin32WSButtonControl, TWSButtonClass{$endif})
