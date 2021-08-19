@@ -117,7 +117,8 @@ In order to minimize the code changes and have the existing and the new function
 * '''imptype''' - the implementation type. Which defines if a method should be a '''class''' method or a regular method 
 * '''impsection''' - defines in what section '''public''' or '''published''' the methods should be declared
 Using the decorations the code looks like this:
- 
+* '''rootoverride''' - (used in Win32) - is used for the method implemented for the first time in the hierarchy. Since in the current implementation the inheritance goes from non specific WS, the method already exists and the key word should be '''override'''. But for interface-based implementation there's no method in class hierarchy yet and the keyword should be '''virtual'''.
+  
  TWin32WSBitBtn = class({$ifndef wsintf}TWSBitBtn{$else}TWin32WSButton, TWSBitBtnClass{$endif})
  impsection
    imptype function CreateHandle(const AWinControl: TWinControl;
