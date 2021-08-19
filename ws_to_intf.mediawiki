@@ -75,6 +75,7 @@ to the function call of
 
 
 Additional note. The safe interface type casting is also, as "as" and "is" operators trigger '''QueryInterface()''' method.
-
+===Incompatible Changes===
+* '''TWsCustomRubberBandClass''' overloaded method SetShape was renamed to SetShapeRubberBand for the interface implementation.
 ==Glossary==
 * Widgetset - The layer that implements calls to the an actual system API that's used to manipulate the user interface controls. 
