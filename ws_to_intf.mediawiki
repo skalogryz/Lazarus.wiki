@@ -25,6 +25,7 @@ The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a 
 ===WS Changes===
 * WSLCLClasses_Intf unit must be used, instead of WSLCLClasses
 * For the overridden methods With the actual WS implementation specific inheritance, it is not longer needed to call a specific class method.  The regular inheritance must be used, where applicable
+
  imptype procedure TWin32WSCustomListView.SetFont(const AWinControl: TWinControl; const AFont: TFont);
  var
    Color: TColor;
@@ -38,6 +39,7 @@ The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a 
    {$endif}
   
 * if using WS interface methods the corresponding type casting (or using '''as''' operator) should be used. Explicit typecast might cause an issue
+
   // previously it was TWSWinControlClass
   if not WSWinControlClass(WindowInfo^.WinControl.WidgetSetClass).GetDoubleBuffered(WindowInfo^.WinControl) then
   
