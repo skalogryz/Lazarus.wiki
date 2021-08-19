@@ -139,6 +139,8 @@ without the decorations it would look like that
          const AValue: TButtonGlyph); {$ifndef wsintf}override{$else}virtual{$endif};
    {$ifndef wsintf}class{$endif} procedure SetLayout(const ABitBtn: TCustomBitBtn; 
          const AValue: TButtonLayout); {$ifndef wsintf}override{$else}virtual{$endif};
+If the current behavior is no longer needed and only the interface behavior is used, then 
+
 ==Maintenance==
 * with the using interfaces - it is no longer possible to have a "default" implementation of a method. 
 :* thus any additional methods should be introduced as separate interfaces 
@@ -148,3 +150,5 @@ without the decorations it would look like that
 ==Considerations==
 ===Corba vs COM===
 Corba interfaces are might lightweight than COM, because they're don't have reference counting. However, Corba interfaces doesn't have a type resolving methods (implemented via QueryInteface() in COM). For the future extensions, it's better to use QueryInterface to safely check if a feature is being supported by WS class. Otherwise a similar functionality should be introduced anyway.
+===Mixing Corba and COM===
+Cocoa widgetset internally is using Corba interfaces. FPC compiler allows the mix of Corba and COM interfaces within the same unit, by switching {$interfaces} directive.
