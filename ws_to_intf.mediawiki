@@ -1,3 +1,4 @@
+{{NOTOC}}
 ==Purpose==
 The feature branch purpose:
 * to modify WS layer and use interface 
@@ -110,7 +111,7 @@ to the function call of
 
 
 Additional note. The safe interface type casting is also, as "as" and "is" operators trigger '''QueryInterface()''' method.
-===Macro Decoration===
+===Macro Decorations===
 In order to minimize the code changes and have the existing and the new functionality working in the same source code the following decoration was introduced using Macros. (refer to lcl_defines.inc and win32_defines.inc files)
 * wsintf - the compile time definition, indicating if WS are implemented via interfaces
 * '''imptype''' - the implementation type. Which defines if a method should be a '''class''' method or a regular method 
@@ -139,7 +140,7 @@ without the decorations it would look like that
          const AValue: TButtonGlyph); {$ifndef wsintf}override{$else}virtual{$endif};
    {$ifndef wsintf}class{$endif} procedure SetLayout(const ABitBtn: TCustomBitBtn; 
          const AValue: TButtonLayout); {$ifndef wsintf}override{$else}virtual{$endif};
-If the current behavior is no longer needed and only the interface behavior is used, then 
+If the current behavior is no longer needed and only the interface behavior is used, then the decoration can be removed (with macro replaced with their corresponding values)
 
 ==Maintenance==
 * with the using interfaces - it is no longer possible to have a "default" implementation of a method. 
