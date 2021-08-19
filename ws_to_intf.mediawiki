@@ -75,6 +75,12 @@ to the function call of
 
 
 Additional note. The safe interface type casting is also, as "as" and "is" operators trigger '''QueryInterface()''' method.
+==Maintenance==
+* with the using interfaces - it is no longer possible to have a "default" implementation of a method. 
+:* thus any additional methods should be introduced as separate interfaces 
+:* LCL code should use type-casting (QueryInterface) to check if the interface is implemented. If it's not implemented then LCL code should act accordingly (skip the new functionality, instead of crashing). 
+:* The basic interface can be extended with a new method, BUT all WS implementations should be extended (otherwise it breaks the compilation)
+
 ==Considerations==
 ===Corba vs COM===
 Corba interfaces are might lightweight than COM, because they're don't have reference counting. However, Corba interfaces doesn't have a type resolving methods (implemented via QueryInteface() in COM). For the future extensions, it's better to use QueryInterface to safely check if a feature is being supported by WS class. Otherwise a similar functionality should be introduced anyway.
