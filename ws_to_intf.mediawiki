@@ -111,6 +111,12 @@ to the function call of
 
 
 Additional note. The safe interface type casting is also, as "as" and "is" operators trigger '''QueryInterface()''' method.
+===Macro Decoration===
+In order to minimize the code changes and have the existing and the new functionality working in the same source code the following decoration was introduced using Macros. (refer to lcl_defines.inc and win32_defines.inc files)
+* wsintf - the compile time definition, indicating if WS are implemented via interfaces
+* '''imptype''' - the implementation type. Which defines if a method should be a '''class''' method or a regular method 
+* '''impsection''' - defines in what section '''public''' or '''published''' the methods should be declared
+
 ==Maintenance==
 * with the using interfaces - it is no longer possible to have a "default" implementation of a method. 
 :* thus any additional methods should be introduced as separate interfaces 
