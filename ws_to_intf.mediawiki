@@ -23,7 +23,8 @@ The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a 
 :* this is helpful to allow "default" implementation methods to stay available as public class methods of TWSxxx, without need of additional declarations
 :* this also requires TWSxxxClass to be declared prior to the corresponding TWSxxx class.
 ===WS Changes===
-* For the overridden methods With the actual WS implementation specific inheritance, it is not longer needed to call a specific class method.  Instead a regular inheritance must be used 
+* WSLCLClasses_Intf unit must be used, instead of WSLCLClasses
+* For the overridden methods With the actual WS implementation specific inheritance, it is not longer needed to call a specific class method.  The regular inheritance must be used, where applicable
 
 
 ===LCL Changes===
