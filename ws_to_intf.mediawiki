@@ -1,4 +1,5 @@
 Code: https://github.com/skalogryz/Lazarus/tree/ws_to_intf
+
 The intention is to replace the internal widgetset implementation to be COM-Interfaces based.
 ==Current Implementation==
 * Abstract Widgetset (WS-Abstract) introduces a hierarchy of TWSLCLComponentClass classes (abstract hierarchy). Each class is only using virtual "class" methods and provides no instance methods.
