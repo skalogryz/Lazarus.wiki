@@ -24,6 +24,7 @@ Expected downsides
 * The LCL-component to WS (interface) registration has been updated.
 * Removed the virtual class construction code
 ===LCL Changes===
+* Replaced all the direct type-casting from WidgetSetClass to the desired interface
 Unfortunately the changes are undesired, but necessary.
 The current code typecasts "WidgetSetClass" property to a desired type and calls the method directly.
 Since the class is created in runtype no type checking is possible on enforced.
