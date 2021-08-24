@@ -16,11 +16,13 @@ Expected downsides
 * interfaces don't have "default" implementation. So the "automatic" default call is lost (and MUST be re-published in some way, so WS could implement it)
 * a lot of changes in WS-system 
 ==Changes Done==
+===WidgetSet Changes===
 * interfaces are introduced, replacing "classes"
 : * every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
 * TWSxxx are updated to implement corresponding TWSxxxClass. However those classes are no longer needed, as most of them are implemented in the System-WS anyway. (previously classes provided "default" implementation, which is no longer available and has to copied over into the widgetset)
 :* TWSxxx classes still can be used when to register the default behavior, for the functionality not supported by the System-WS
-
+* The LCL-component to WS (interface) registration has been updated.
+* Removed the virtual class construction code
 ===LCL Changes===
 Unfortunately the changes are undesired, but necessary.
 The current code typecasts "WidgetSetClass" property to a desired type and calls the method directly.
