@@ -20,45 +20,6 @@ Expected downsides
 : * every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
 * TWSxxx are updated to implement corresponding TWSxxxClass. However those classes are no longer needed, as most of them are implemented in the System-WS anyway. (previously classes provided "default" implementation, which is no longer available and has to copied over into the widgetset)
 :* TWSxxx classes still can be used when to register the default behavior, for the functionality not supported by the System-WS
-===WS Changes===
-* WSLCLClasses_Intf unit must be used, instead of WSLCLClasses
-
-* WS-specific implementation classes should have their own hierarchy (where applicable). They should not inherit from any WS-classes except for TWSLCLComponentClass or TWSControl should be the base class)
-* WS-specific implementation classes should implement the interfaces (defined by WSxxxClass interfaces)
- TWin32WSWinControl    = class(TWin32WSControl)
-                               //              current                 using interfaces
- TWin32WSWinControl    = class({$ifndef wsintf}TWSWinControl   {$else}TWin32WSControl , TWSWinControlClass)
- TWin32WSButtonControl = class({$ifndef wsintf}TWSButtonControl{$else}TWin32WSWinControl, TWSButtonControlClass{$endif})
- TWin32WSButton        = class({$ifndef wsintf}TWSButton       {$else}TWin32WSButtonControl, TWSButtonClass{$endif})
- TWin32WSBitBtn        = class({$ifndef wsintf}TWSBitBtn       {$else}TWin32WSButton, TWSBitBtnClass{$endif})
-
-* For the overridden methods With the actual WS implementation specific inheritance, it is not longer needed to call a specific class method.  The regular inheritance must be used, where applicable
- 
- imptype procedure TWin32WSCustomListView.SetFont(const AWinControl: TWinControl; const AFont: TFont);
- var
-   Color: TColor;
- begin
-   // call inherited SetFont; need to do it this way,
-   // because the compile time ancestor class is TWSCustomListView
-   {$ifdef wsintf}
-   inherited SetFont(AWinControl, AFont);
-   {$else}
-   WSWinControlClass(ClassParent).SetFont(AWinControl, AFont);
-   {$endif}
-  
-* if using WS interface methods the corresponding type casting (or using '''as''' operator) should be used. Explicit typecast might cause an issue
- 
- // previously it was TWSWinControlClass
- if not WSWinControlClass(WindowInfo^.WinControl.WidgetSetClass).GetDoubleBuffered(WindowInfo^.WinControl) then
-  
-
-* WS class registration must CREATE an instance of a class, instead of passing the type only. RegisterWSComponent() is accepting an interface
- function RegisterCustomShellListView: Boolean; alias : 'WSRegisterCustomShellListView';
- begin
-   RegisterWSComponent(TCustomShellListView, TWin32WSCustomShellListView{$ifdef wsintf}.Create{$endif});
-   Result := True;
- end;
-
 
 ===LCL Changes===
 Unfortunately the changes are undesired, but necessary.
@@ -138,6 +99,46 @@ without the decorations it would look like that
    {$ifndef wsintf}class{$endif} procedure SetLayout(const ABitBtn: TCustomBitBtn; 
          const AValue: TButtonLayout); {$ifndef wsintf}override{$else}virtual{$endif};
 If the current behavior is no longer needed and only the interface behavior is used, then the decoration can be removed (with macro replaced with their corresponding values)
+==Changes to be Done==
+===WS Changes===
+* WSLCLClasses_Intf unit must be used, instead of WSLCLClasses
+
+* WS-specific implementation classes should have their own hierarchy (where applicable). They should not inherit from any WS-classes except for TWSLCLComponentClass or TWSControl should be the base class)
+* WS-specific implementation classes should implement the interfaces (defined by WSxxxClass interfaces)
+ TWin32WSWinControl    = class(TWin32WSControl)
+                               //              current                 using interfaces
+ TWin32WSWinControl    = class({$ifndef wsintf}TWSWinControl   {$else}TWin32WSControl , TWSWinControlClass)
+ TWin32WSButtonControl = class({$ifndef wsintf}TWSButtonControl{$else}TWin32WSWinControl, TWSButtonControlClass{$endif})
+ TWin32WSButton        = class({$ifndef wsintf}TWSButton       {$else}TWin32WSButtonControl, TWSButtonClass{$endif})
+ TWin32WSBitBtn        = class({$ifndef wsintf}TWSBitBtn       {$else}TWin32WSButton, TWSBitBtnClass{$endif})
+
+* For the overridden methods With the actual WS implementation specific inheritance, it is not longer needed to call a specific class method.  The regular inheritance must be used, where applicable
+ 
+ imptype procedure TWin32WSCustomListView.SetFont(const AWinControl: TWinControl; const AFont: TFont);
+ var
+   Color: TColor;
+ begin
+   // call inherited SetFont; need to do it this way,
+   // because the compile time ancestor class is TWSCustomListView
+   {$ifdef wsintf}
+   inherited SetFont(AWinControl, AFont);
+   {$else}
+   WSWinControlClass(ClassParent).SetFont(AWinControl, AFont);
+   {$endif}
+  
+* if using WS interface methods the corresponding type casting (or using '''as''' operator) should be used. Explicit typecast might cause an issue
+ 
+ // previously it was TWSWinControlClass
+ if not WSWinControlClass(WindowInfo^.WinControl.WidgetSetClass).GetDoubleBuffered(WindowInfo^.WinControl) then
+  
+
+* WS class registration must CREATE an instance of a class, instead of passing the type only. RegisterWSComponent() is accepting an interface
+ function RegisterCustomShellListView: Boolean; alias : 'WSRegisterCustomShellListView';
+ begin
+   RegisterWSComponent(TCustomShellListView, TWin32WSCustomShellListView{$ifdef wsintf}.Create{$endif});
+   Result := True;
+ end;
+
 
 ==Maintenance==
 * with the using interfaces - it is no longer possible to have a "default" implementation of a method. 
