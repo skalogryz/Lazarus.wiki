@@ -1,3 +1,4 @@
+Code: https://github.com/skalogryz/Lazarus/tree/ws_to_intf
 ==Current Implementation==
 * Abstract Widgetset (WS-Abstract) introduces a hierarchy of TWSLCLComponentClass classes (abstract hierarchy). Each class is only using virtual "class" methods and provides no instance methods.
 * Target System Widgetset implementation (WS-System) inherits from Abstract WS-layer providing system implementation by interacting with underlying system APIs.
