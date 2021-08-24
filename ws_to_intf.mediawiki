@@ -1,21 +1,20 @@
-==Purpose==
-The feature branch purpose:
-* to modify WS layer and use interface 
-* minimize the changes within LCL code (<- this has failed, explained below)
+==Current Implementation==
+* Abstract Widgetset (WS-Abstract) introduces a hierarchy of TWSLCLComponentClass classes (abstract hierarchy). Each class is only using virtual "class" methods and provides no instance methods.
+* Target System Widgetset implementation (WS-System) inherits from Abstract WS-layer providing system implementation by interacting with underlying system APIs.
+* In runtime WS-Abstract is using its abstract hierarchy and WS-System classes to construct virtual classes. 
+:* since the classes are constructed in run-time the compile-time type check is not possible
+:* FPC (nor Pascal language) itself doesn't provide the functionality to modify or generate classes in run-time, the implementation is a hack.
+* Virtual classes are later used by LCL code in order to interact with the underlying system
+==Suggested changes==
+* Instead of of using classes with class methods - use the interfaces (in WS-abstract side), and implement the interfaces on WS-system side.
+Expected restrictions:
+* minimize the changes within LCL code 
 Expected benefits:
-* get rid of the Run-time type construction 
+* get rid of the Run-time type construction  (allow use the compiler verify method calls "-CR")
 * get rid of the RTTI use for the WS internals. 
-* allow use the compiler verify method calls "-CR" 
 Expected downsides
 * interfaces don't have "default" implementation. So the "automatic" default call is lost (and MUST be re-published in some way, so WS could implement it)
-* a lot of changes in WS 
-==Current Implementation==
-* Abstract WS-layer introduces a hierarchy of TWSLCLComponentClass classes (abstract hierarchy). Each class is only using virtual "class" methods and provides no instance methods.
-* System WS-layer inherits from Abstract WS-layer providing system implementation.
-* In runtime abstract WS-layer is using its abstract hierarchy and system implementation to construct virtual classes. 
-:* since the classes are constructed in run-time the compile-time type check is not possible
-:* FPC itself doesn't provide the functionality to modify or generate classes in run-time, the implementation is a hack.
-
+* a lot of changes in WS-system 
 ==Changes Done==
 * every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
 * TWSxxx are changed to classes that implement corresponding TWSxxxClass
