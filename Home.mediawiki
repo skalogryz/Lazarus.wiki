@@ -1,2 +1,2 @@
-Welcome to the Lazarus wiki!
+Feature branches:
 * [[ws_to_intf|Widgetset to Interfaces]]
