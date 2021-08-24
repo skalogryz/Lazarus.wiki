@@ -25,53 +25,7 @@ Expected downsides
 * Removed the virtual class construction code
 ===LCL Changes===
 * Replaced all the direct type-casting from WidgetSetClass to the desired interface
-Unfortunately the changes are undesired, but necessary.
-The current code typecasts "WidgetSetClass" property to a desired type and calls the method directly.
-Since the class is created in runtype no type checking is possible on enforced.
 
-The type casting however, doesn't work for an interface. Instead QueryInterface() method needs to be used to identify if the interface is supported 
-
-This won't work:
- TWSButtonClass(WidgetSetClass).SetShortCut(Self, FShortCut, FShortCutKey2)
-Instead it should be 
- (WidgetSetClass as TWSButtonClass).SetShortCut(Self, FShortCut, FShortCutKey2)
-only in this case the proper interface is returned. The interface inheritance '''TWSButtonClass''' is an descendant from '''TWSLCLComponentClass''' the (type of '''WidgetSetClass''' property) doesn't help.
-
-Introducing of a wrapper function with the name matching the class. (and thus hiding the type cast) 
- function TWSButtonClass(c: TWSLCLComponentClass): TWSButtonClass;
- begin
-   Result := c as TWSLCLComponentClass;
- end;
-is not allowed by the compiler:
- Error: overloaded identifier "TWSButtonClass" isn't a function. 
-Some types are also used directly (not as a type casting):
-  TMemoStrings = class(TStrings)
-  private
-    FMemo: TCustomMemo;
-    FMemoWidgetClass: TWSCustomMemoClass;
-  protected
-    function Get(Index: Integer): String; override;
-    function GetCount: Integer; override;
-
-
-
-Instead the a function with the typename-like functions can be used
- function WSButtonClass(c: TWSLCLComponentClass): TWSButtonClass;
- begin
-   {$ifdef wsintf}
-   Result := c as TWSButtonClass;
-   {$else}
-   Result := TWSButtonClass(c);
-   {$endif}
- end;
-Replacing all LCL type casting of 
- TWSButtonClass(WidgetSetClass) 
-to the function call of 
- WSButtonClass(WidgetSetClass)
-(this prevents polluting LCL code with $IFDEFs}
-
-
-Additional note. The safe interface type casting is also, as "as" and "is" operators trigger '''QueryInterface()''' method.
 ===Macro Decorations===
 In order to minimize the code changes and have the existing and the new functionality working in the same source code the following decoration was introduced using Macros. (refer to lcl_defines.inc and win32_defines.inc files)
 * wsintf - the compile time definition, indicating if WS are implemented via interfaces
@@ -150,6 +104,54 @@ If the current behavior is no longer needed and only the interface behavior is u
 :* The basic interface can be extended with a new method, BUT all WS implementations should be extended (otherwise it breaks the compilation)
 
 ==Considerations==
+===Interface Typecasting===
+In the current implementation, since virtual classes are built in runtime, it's possible to type-cast WidgetSetProperty of TWSLCLComponentClass type to a desired target type and call a method.
+
+The type casting however, doesn't work for an interface. 
+This won't work:
+ TWSButtonClass(WidgetSetClass).SetShortCut(Self, FShortCut, FShortCutKey2)
+
+Instead QueryInterface() method needs to be used to identify if the interface is supported :
+ (WidgetSetClass as TWSButtonClass).SetShortCut(Self, FShortCut, FShortCutKey2)
+only in this case the proper interface is returned. 
+
+The proper type casting for the existing functionality might case the code to be less readable:
+ {$ifndef wsintf}TWSButtonClass(WidgetSetClass){$else}(WidgetSetClass as TWSButtonClass){$endif}.SetShortCut(Self, FShortCut, FShortCutKey2)
+And it's harder to maintain as $ifdef is present.
+
+Introducing of a wrapper function with the name matching the class. (and thus hiding the type cast) 
+ function TWSButtonClass(c: TWSLCLComponentClass): TWSButtonClass;
+ begin
+   Result := c as TWSLCLComponentClass;
+ end;
+is not allowed by the compiler:
+ Error: overloaded identifier "TWSButtonClass" isn't a function. 
+Some types are also used directly (not as a type casting):
+  TMemoStrings = class(TStrings)
+  private
+    FMemo: TCustomMemo;
+    FMemoWidgetClass: TWSCustomMemoClass;
+  protected
+    function Get(Index: Integer): String; override;
+    function GetCount: Integer; override;
+
+
+
+Instead the a function with the typename-like functions can be used
+ function WSButtonClass(c: TWSLCLComponentClass): TWSButtonClass;
+ begin
+   {$ifdef wsintf}
+   Result := c as TWSButtonClass;
+   {$else}
+   Result := TWSButtonClass(c);
+   {$endif}
+ end;
+Replacing all LCL type casting of 
+ TWSButtonClass(WidgetSetClass) 
+to the function call of 
+ WSButtonClass(WidgetSetClass)
+(this prevents polluting LCL code with $IFDEFs}
+
 ===Corba vs COM===
 Corba interfaces are might lightweight than COM, because they're don't have reference counting. However, Corba interfaces doesn't have a type resolving methods (implemented via QueryInteface() in COM). For the future extensions, it's better to use QueryInterface to safely check if a feature is being supported by WS class. Otherwise a similar functionality should be introduced anyway.
 ===Mixing Corba and COM===
