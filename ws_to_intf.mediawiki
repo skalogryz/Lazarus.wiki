@@ -56,7 +56,7 @@ without the decorations it would look like that
 If the current behavior is no longer needed and only the interface behavior is used, then the decoration can be removed (with macro replaced with their corresponding values)
 ===LCL Changes===
 * Replaced all the direct type-casting from WidgetSetClass to the desired interface
-
+* The use of "IsWSComponentInheritsFrom()" (as it no longer has sense in the interface implementation) with the actual QueryInteface() call and verification if the implementation is provided by WS. (This is needed in '''TCustomUpDown''' class)
 ==Changes to be Done==
 The following changes are necessary in order to support the ws-via-interfaces. Those have already been implemented for Win32, and could be done similarly for other widgetsets.
 ===WS Changes===
@@ -107,7 +107,11 @@ The following changes are necessary in order to support the ws-via-interfaces. T
 
 ==Considerations==
 ===Keeping The Current Method===
-It is understood that the change is big and any mistake can lead to an application non operational. Thus the "current implementation" is kept with the change and using the interface can be disabled.
+It is understood that the change is big and any mistake can lead to an application non operational. 
+
+It is understood that the lack of the manpower to make the change or testing of the update might delay of an update to a particular widgetset
+
+Thus the "current implementation" is kept with the change and using the interface can be disabled.
 ===Interface Typecasting===
 In the current implementation, since virtual classes are built in runtime, it's possible to type-cast WidgetSetProperty of TWSLCLComponentClass type to a desired target type and call a method.
 
