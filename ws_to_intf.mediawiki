@@ -23,8 +23,6 @@ Expected downsides
 :* TWSxxx classes still can be used when to register the default behavior, for the functionality not supported by the System-WS
 * The LCL-component to WS (interface) registration has been updated.
 * Removed the virtual class construction code
-===LCL Changes===
-* Replaced all the direct type-casting from WidgetSetClass to the desired interface
 
 ===Macro Decorations===
 In order to minimize the code changes and have the existing and the new functionality working in the same source code the following decoration was introduced using Macros. (refer to lcl_defines.inc and win32_defines.inc files)
@@ -56,7 +54,11 @@ without the decorations it would look like that
    {$ifndef wsintf}class{$endif} procedure SetLayout(const ABitBtn: TCustomBitBtn; 
          const AValue: TButtonLayout); {$ifndef wsintf}override{$else}virtual{$endif};
 If the current behavior is no longer needed and only the interface behavior is used, then the decoration can be removed (with macro replaced with their corresponding values)
+===LCL Changes===
+* Replaced all the direct type-casting from WidgetSetClass to the desired interface
+
 ==Changes to be Done==
+The following changes are necessary in order to support the ws-via-interfaces. Those have already been implemented for Win32, and could be done similarly for other widgetsets.
 ===WS Changes===
 * WSLCLClasses_Intf unit must be used, instead of WSLCLClasses
 
