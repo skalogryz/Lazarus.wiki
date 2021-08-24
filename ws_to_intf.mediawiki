@@ -16,7 +16,7 @@ Here's an example from  TCustomButton.WSSetText
     TWSButtonClass(WidgetSetClass).SetShortCut(Self, FShortCut, FShortCutKey2);
 The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a descendant of TWSLCLComponentClass.
 
-==Changes==
+==Changes Done==
 * every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
 * TWSxxx are changed to classes that implement corresponding TWSxxxClass
 :* this is needed in order to Register the default class (in case WS doesn't implement it)
