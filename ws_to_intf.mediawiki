@@ -1,20 +1,20 @@
 ==Purpose==
 The feature branch purpose:
 * to modify WS layer and use interface 
-* minimize the changes within LCL code. (WS code can be changed)
+* minimize the changes within LCL code (<- this has failed, explained below)
 Expected benefits:
-* get rid of the Run-time type construction (slow? risky!)
+* get rid of the Run-time type construction 
 * get rid of the RTTI use for the WS internals. 
-* it will be possible to use the compiler verify method calls "-CR"
+* allow use the compiler verify method calls "-CR" 
 Expected downsides
 * interfaces don't have "default" implementation. So the "automatic" default call is lost (and MUST be re-published in some way, so WS could implement it)
-* a lot of rewriting
+* a lot of changes in WS 
 ==Current Implementation==
-The LCL code (i.e. TButton class) interfaces to the underlying widgetset via WidgetSetClass property. WidgetSetClass is the type of '''TWSLCLComponentClass''' which is the basic interface. Each LCL code casts WidgetSetClass to the expected WidgetClass (i.e. TButton casts it to TWSButtonClass) to perform the actual work.
-
-Here's an example from  TCustomButton.WSSetText
-    TWSButtonClass(WidgetSetClass).SetShortCut(Self, FShortCut, FShortCutKey2);
-The property WidgetSetClass is casted TWSButtonClass class. TWSButtonClass is a descendant of TWSLCLComponentClass.
+* Abstract WS-layer introduces a hierarchy of TWSLCLComponentClass classes (abstract hierarchy). Each class is only using virtual "class" methods and provides no instance methods.
+* System WS-layer inherits from Abstract WS-layer providing system implementation.
+* In runtime abstract WS-layer is using its abstract hierarchy and system implementation to construct virtual classes. 
+:* since the classes are constructed in run-time the compile-time type check is not possible
+:* FPC itself doesn't provide the functionality to modify or generate classes in run-time, the implementation is a hack.
 
 ==Changes Done==
 * every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
