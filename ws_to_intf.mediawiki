@@ -106,6 +106,8 @@ The following changes are necessary in order to support the ws-via-interfaces. T
 :* The basic interface can be extended with a new method, BUT all WS implementations should be extended (otherwise it breaks the compilation)
 
 ==Considerations==
+===Keeping The Current Method===
+It is understood that the change is big and any mistake can lead to an application non operational. Thus the "current implementation" is kept with the change and using the interface can be disabled.
 ===Interface Typecasting===
 In the current implementation, since virtual classes are built in runtime, it's possible to type-cast WidgetSetProperty of TWSLCLComponentClass type to a desired target type and call a method.
 
