@@ -105,6 +105,8 @@ The following changes are necessary in order to support the ws-via-interfaces. T
 :* thus any additional methods should be introduced as separate interfaces 
 :* LCL code should use type-casting (QueryInterface) to check if the interface is implemented. If it's not implemented then LCL code should act accordingly (skip the new functionality, instead of crashing). 
 :* The basic interface can be extended with a new method, BUT all WS implementations should be extended (otherwise it breaks the compilation)
+==Nice to Have==
+* if WSINTF (or LCLWSINTF) definition would be added to compilation of any other package that depends on LCLBase, if LCLBASE is being compiled with WSINTF. (currently this is defined under '''lcl_defines.inc'''. And has to be changed manually for every WS target)
 
 ==Considerations==
 ===Keeping The Current Implementation===
