@@ -106,7 +106,7 @@ The following changes are necessary in order to support the ws-via-interfaces. T
 :* The basic interface can be extended with a new method, BUT all WS implementations should be extended (otherwise it breaks the compilation)
 
 ==Considerations==
-===Keeping The Current Method===
+===Keeping The Current Implementation===
 It is understood that the change is big and any mistake can lead to an application non operational. 
 
 It is understood that the lack of the manpower to make the change or testing of the update might delay of an update to a particular widgetset
