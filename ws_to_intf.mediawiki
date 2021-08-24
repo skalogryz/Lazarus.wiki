@@ -16,11 +16,10 @@ Expected downsides
 * interfaces don't have "default" implementation. So the "automatic" default call is lost (and MUST be re-published in some way, so WS could implement it)
 * a lot of changes in WS-system 
 ==Changes Done==
-* every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
-* TWSxxx are changed to classes that implement corresponding TWSxxxClass
-:* this is needed in order to Register the default class (in case WS doesn't implement it)
-:* this is helpful to allow "default" implementation methods to stay available as public class methods of TWSxxx, without need of additional declarations
-:* this also requires TWSxxxClass to be declared prior to the corresponding TWSxxx class.
+* interfaces are introduced, replacing "classes"
+: * every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
+* TWSxxx are updated to implement corresponding TWSxxxClass. However those classes are no longer needed, as most of them are implemented in the System-WS anyway. (previously classes provided "default" implementation, which is no longer available and has to copied over into the widgetset)
+:* TWSxxx classes still can be used when to register the default behavior, for the functionality not supported by the System-WS
 ===WS Changes===
 * WSLCLClasses_Intf unit must be used, instead of WSLCLClasses
 
