@@ -1,2 +1,2 @@
 Welcome to the Lazarus wiki!
-* [[ws_to_intf|Widgetset to Interface]]
+* [[ws_to_intf|Widgetset to Interfaces]]
