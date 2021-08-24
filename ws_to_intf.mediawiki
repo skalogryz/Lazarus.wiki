@@ -9,6 +9,7 @@ The intention is to replace the internal widgetset implementation to be COM-Inte
 :* FPC (nor Pascal language) itself doesn't provide the functionality to modify or generate classes in run-time, the implementation is a hack.
 * Virtual classes are later used by LCL code in order to interact with the underlying system
 ===Redesign===
+The questionable solution is run-time creation of the classes. It is intended to be replaced with using COM-Interfaces:
 * Instead of of using classes with class methods - use the interfaces (in WS-abstract side), and implement the interfaces on WS-system side.
 Expected restrictions:
 * minimize the changes within LCL code 
