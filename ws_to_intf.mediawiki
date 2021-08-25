@@ -170,3 +170,7 @@ to the function call of
 Corba interfaces are might lightweight than COM, because they're don't have reference counting. However, Corba interfaces doesn't have a type resolving methods (implemented via QueryInteface() in COM). For the future extensions, it's better to use QueryInterface to safely check if a feature is being supported by WS class. Otherwise a similar functionality should be introduced anyway.
 ===Mixing Corba and COM===
 Cocoa widgetset internally is using Corba interfaces. FPC compiler allows the mix of Corba and COM interfaces within the same unit, by switching {$interfaces} directive.
+===FPC 3.2.0===
+The only reason of why this version is required is the user of '''AVLTree''' unit the became a part of FCL. Lazarus has it's own copy LazAVLTree. However the unit is part of LazUtil unit. Since there's no dependency on LCLBase to LazUtil adding the usage of the package is undesired. 
+
+The current implementation doesn't use AVL tree, instead a simple binary search is used, with some supportive tree-structure.
