@@ -22,8 +22,12 @@ Expected downsides
 ==Changes Done==
 ===Widgetset Changes===
 * interfaces are introduced, replacing "classes"
-: * every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
-* TWSxxx are updated to implement corresponding TWSxxxClass. However those classes are no longer needed, as most of them are implemented in the System-WS anyway. (previously classes provided "default" implementation, which is no longer available and has to copied over into the widgetset)
+:* every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
+:* the for each interface is changed from TWSxxxClass to IWSxxxx. (I.e. TWSCustomEditClass is now IWSCustomEdit)
+:* however the aliases are kept
+ TWSCustomEditClass = IWSCustomEdit;
+:: the reason is to make the sure the code still compiles for the WSINTF and the current implementation, where only name '''TWSCustomEditClass''' exists.
+* TWSxxx are updated to implement corresponding IWSxxx interfaces. However (most of) the classes are no longer needed, as most of them are implemented in the System-WS anyway. (previously classes provided "default" implementation, which is no longer available and has to copied over into the widgetset)
 :* TWSxxx classes still can be used when to register the default behavior, for the functionality not supported by the System-WS
 * The LCL-component to WS (interface) registration has been updated.
 * Removed the virtual class construction code
@@ -36,7 +40,7 @@ In order to minimize the code changes and have the existing and the new function
 * '''rootoverride''' - (used in Win32) - is used for the method implemented for the first time in the hierarchy. Since in the current implementation the inheritance goes from non specific WS, the method already exists and the key word should be '''override'''. But for interface-based implementation there's no method in class hierarchy yet and the keyword should be '''virtual'''.
 Using the decorations the code looks like this:
   
- TWin32WSBitBtn = class({$ifndef wsintf}TWSBitBtn{$else}TWin32WSButton, TWSBitBtnClass{$endif})
+ TWin32WSBitBtn = class({$ifndef wsintf}TWSBitBtn{$else}TWin32WSButton, IWSBitBtn{$endif})
  impsection
    imptype function CreateHandle(const AWinControl: TWinControl;
          const AParams: TCreateParams): HWND; override;
@@ -47,7 +51,7 @@ Using the decorations the code looks like this:
    imptype procedure SetLayout(const ABitBtn: TCustomBitBtn; const AValue: TButtonLayout); rootoverride;
 
 without the decorations it would look like that
- TWin32WSBitBtn = class({$ifndef wsintf}TWSBitBtn{$else}TWin32WSButton, TWSBitBtnClass{$endif})
+ TWin32WSBitBtn = class({$ifndef wsintf}TWSBitBtn{$else}TWin32WSButton, IWSBitBtn{$endif})
  {$ifndef wsintf}published{$else}public{$endif}
    {$ifndef wsintf}class{$endif} function CreateHandle(const AWinControl: TWinControl;
          const AParams: TCreateParams): HWND; override;
@@ -70,10 +74,10 @@ The following changes are necessary in order to support the ws-via-interfaces. T
 * WS-specific implementation classes should implement the interfaces (defined by WSxxxClass interfaces)
  TWin32WSWinControl    = class(TWin32WSControl)
                                //              current                 using interfaces
- TWin32WSWinControl    = class({$ifndef wsintf}TWSWinControl   {$else}TWin32WSControl , TWSWinControlClass)
- TWin32WSButtonControl = class({$ifndef wsintf}TWSButtonControl{$else}TWin32WSWinControl, TWSButtonControlClass{$endif})
- TWin32WSButton        = class({$ifndef wsintf}TWSButton       {$else}TWin32WSButtonControl, TWSButtonClass{$endif})
- TWin32WSBitBtn        = class({$ifndef wsintf}TWSBitBtn       {$else}TWin32WSButton, TWSBitBtnClass{$endif})
+ TWin32WSWinControl    = class({$ifndef wsintf}TWSWinControl   {$else}TWin32WSControl , IWSWinControl)
+ TWin32WSButtonControl = class({$ifndef wsintf}TWSButtonControl{$else}TWin32WSWinControl, IWSButtonControl{$endif})
+ TWin32WSButton        = class({$ifndef wsintf}TWSButton       {$else}TWin32WSButtonControl, IWSButton{$endif})
+ TWin32WSBitBtn        = class({$ifndef wsintf}TWSBitBtn       {$else}TWin32WSButton, IWSBitBtn{$endif})
 
 * For the overridden methods With the actual WS implementation specific inheritance, it is not longer needed to call a specific class method.  The regular inheritance must be used, where applicable
  
