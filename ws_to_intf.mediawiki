@@ -162,7 +162,7 @@ Some types are also used directly (not as a type casting):
 
 
 Instead the a function with the typen casting functions can be used
- function GetWSButtons(c: TWSLCLComponentClass): TWSButtonClass;
+ function GetWSButton(c: TWSLCLComponentClass): TWSButtonClass;
  begin
    {$ifdef wsintf}
    Result := c as IWSButton;
