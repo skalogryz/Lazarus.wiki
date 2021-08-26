@@ -23,7 +23,7 @@ Expected downsides
 ===Widgetset Changes===
 * interfaces are introduced, replacing "classes"
 :* every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
-:* the for each interface is changed from TWSxxxClass to IWSxxxx. (I.e. TWSCustomEditClass is now IWSCustomEdit)
+:* the name of each interface is changed from TWSxxxClass to IWSxxxx. (I.e. TWSCustomEditClass is now IWSCustomEdit)
 :* however the aliases are kept
  IWSCustomEdit = interface (IWSWinControl)
    ...
