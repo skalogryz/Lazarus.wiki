@@ -69,7 +69,7 @@ without the decorations it would look like that
          const AValue: TButtonLayout); {$ifndef wsintf}override{$else}virtual{$endif};
 If the current behavior is no longer needed and only the interface behavior is used, then the decoration can be removed (with macro replaced with their corresponding values)
 ===LCL Changes===
-* Replaced all the direct type-casting from WidgetSetClass to the desired interface
+* Replaced all the direct type-casting (TWSxxxClass) from WidgetSetClass to the desired interface via the type casting function (GetWSxxx())
 * The use of "IsWSComponentInheritsFrom()" (as it no longer has sense in the interface implementation) with the actual QueryInteface() call and verification if the implementation is provided by WS. (This is needed in '''TCustomUpDown''' class)
 ==Changes to be Done==
 The following changes are necessary in order to support the ws-via-interfaces. Those have already been implemented for Win32, and could be done similarly for other widgetsets.
@@ -161,11 +161,11 @@ Some types are also used directly (not as a type casting):
 
 
 
-Instead the a function with the typename-like functions can be used
- function WSButtonClass(c: TWSLCLComponentClass): TWSButtonClass;
+Instead the a function with the typen casting functions can be used
+ function GetWSButtons(c: TWSLCLComponentClass): TWSButtonClass;
  begin
    {$ifdef wsintf}
-   Result := c as TWSButtonClass;
+   Result := c as IWSButton;
    {$else}
    Result := TWSButtonClass(c);
    {$endif}
@@ -173,7 +173,7 @@ Instead the a function with the typename-like functions can be used
 Replacing all LCL type casting of 
  TWSButtonClass(WidgetSetClass) 
 to the function call of 
- WSButtonClass(WidgetSetClass)
+ GetWSButton(WidgetSetClass)
 (this prevents polluting LCL code with $IFDEFs}
 
 ===Corba vs COM===
