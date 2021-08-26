@@ -25,7 +25,13 @@ Expected downsides
 :* every TWSxxxClass type is changed from '''class of''' to '''interface'''. The types are used as interfaces currently, such change will allow to minimize the changes on LCL side
 :* the for each interface is changed from TWSxxxClass to IWSxxxx. (I.e. TWSCustomEditClass is now IWSCustomEdit)
 :* however the aliases are kept
- TWSCustomEditClass = IWSCustomEdit;
+ IWSCustomEdit = interface (IWSWinControl)
+   ...
+   procedure SetSelText(const ACustomEdit: TCustomEdit; const NewSelText: string);
+   procedure SetTextHint(const ACustomEdit: TCustomEdit; const ATextHint: string);
+   ...
+ end;
+ TWSCustomEditClass = IWSCustomEdit; // for backwards and LCL compatibility
 :: the reason is to make the sure the code still compiles for the WSINTF and the current implementation, where only name '''TWSCustomEditClass''' exists.
 * TWSxxx are updated to implement corresponding IWSxxx interfaces. However (most of) the classes are no longer needed, as most of them are implemented in the System-WS anyway. (previously classes provided "default" implementation, which is no longer available and has to copied over into the widgetset)
 :* TWSxxx classes still can be used when to register the default behavior, for the functionality not supported by the System-WS
