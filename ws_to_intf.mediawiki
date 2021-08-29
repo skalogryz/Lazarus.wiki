@@ -172,7 +172,8 @@ Instead the a function with the typen casting functions can be used
  function GetWSButton(c: TWSLCLComponentClass): TWSButtonClass;
  begin
    {$ifdef wsintf}
-   Result := c as IWSButton;
+   if c.QueryInterface(IWSButton, Result)<>0 then
+     Result := nil;
    {$else}
    Result := TWSButtonClass(c);
    {$endif}
