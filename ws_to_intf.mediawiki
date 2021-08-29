@@ -111,7 +111,10 @@ The following changes are necessary in order to support the ws-via-interfaces. T
    RegisterWSComponent(TCustomShellListView, TWin32WSCustomShellListView{$ifdef wsintf}.Create{$endif});
    Result := True;
  end;
-
+===Exotic Controls Reimplementation===
+Since the interface approach doesn't provide "default" behavior. AND the class hierarchy is implemented on WS side. the following classes has to be copy-pasted by the WS
+* TWSCustomPairSplitter
+'''IDEAL SOLUTION''' to implement the default behavior on LCL-side and avoid duplicating code within system WS
 
 ==Maintenance==
 * with the using interfaces - it is no longer possible to have a "default" implementation of a method. 
@@ -122,6 +125,7 @@ The following changes are necessary in order to support the ws-via-interfaces. T
 The following features are suggested improvements. Some of them cannot and should not be implemented while the VMT-rewrite approach is still in use anywhere
 * if WSINTF (or LCLWSINTF) definition would be added to compilation of any other package that depends on LCLBase, if LCLBASE is being compiled with WSINTF. (currently this is defined under '''lcl_defines.inc'''. And has to be changed manually for every WS target)
 :* remove support for WSPrivate class. It is no longer needed as WS-system are registering interfaces with an object instance. If desired, additional API can be added by using interfaces. Yet, System-WS is now in control of it's own implementation hierarchy.
+
 
 ==Considerations==
 ===Keeping The Current Implementation===
