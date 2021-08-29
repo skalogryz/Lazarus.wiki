@@ -35,7 +35,22 @@ Expected downsides
 :: the reason is to make the sure the code still compiles for the WSINTF and the current implementation, where only name '''TWSCustomEditClass''' exists.
 * TWSxxx are updated to implement corresponding IWSxxx interfaces. However (most of) the classes are no longer needed, as most of them are implemented in the System-WS anyway. (previously classes provided "default" implementation, which is no longer available and has to copied over into the widgetset)
 :* TWSxxx classes still can be used when to register the default behavior, for the functionality not supported by the System-WS
-* The LCL-component to WS (interface) registration has been updated.
+* The LCL-component to WS (interface) registration has been updated:
+:* instead of passing class reference, a single instance is created during the registration
+:* if System-WS doesn't register ANY class, the registration will not try to register ANY class for a UI widget. Later on the registration procedure would fallback to the closest registered control (likely TWinControl). 
+ procedure RegisterCustomPairSplitter;
+ const
+   Done: Boolean = False;
+ begin
+   if Done then exit;
+   if not WSRegisterCustomPairSplitter then
+     {$ifndef wsintf}
+     RegisterWSComponent(TCustomPairSplitter, TWSCustomPairSplitter);
+     {$endif}
+   Done := True;
+ end; 
+:But trying to register the default implementation class would be wrong. (Registering a default class might work for classes OTHER than UI-widgets. I.e. images list of accessibility objects)
+
 * Removed the virtual class construction code
 
 ===Macro Decorations===
