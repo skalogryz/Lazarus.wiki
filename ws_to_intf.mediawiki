@@ -191,6 +191,6 @@ Cocoa widgetset internally is using Corba interfaces. FPC compiler allows the mi
 Whenever a type-casting function checks for the widgetset implementation it's running QueryInterface() method of COM interfaces.
 
 There are two ways of doing that:
-1. explicitly call QueryInteface() and check the result of the method
-2. call "as" operator and let FPC handle the type casting. 
+:1. explicitly call QueryInteface() and check the result of the method
+:2. call "as" operator and let FPC handle the type casting. 
 the explicit call to QueryInterface() should be used, because "as" operator would fail with Invalid Cast operator, IF the interface is not implemented. Instead GetWSxxx would simply return ''nil''. This  should give the opportunity to LCL to provide some default implementation. However, if the check for returned nil is not performed, it the code would crash anyway. 
