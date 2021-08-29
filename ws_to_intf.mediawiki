@@ -113,7 +113,8 @@ The following changes are necessary in order to support the ws-via-interfaces. T
  end;
 ===Exotic Controls Reimplementation===
 Since the interface approach doesn't provide "default" behavior. AND the class hierarchy is implemented on WS side. the following classes has to be copy-pasted by the WS
-* TWSCustomPairSplitter
+* TWSCustomPairSplitter - the control implementing the splitter between two side controls (could be a simple descendant from TxxWSWinControl. Expected to look like a splitter control)
+* TWSCustomPairSplitterSide - the implements the holder for two sides (could be a simple descendant from TxxWSWinControl. Expected to look like a panel of some sort)
 '''IDEAL SOLUTION''' to implement the default behavior on LCL-side and avoid duplicating code within system WS
 
 ==Maintenance==
