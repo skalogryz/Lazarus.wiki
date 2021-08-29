@@ -187,3 +187,10 @@ to the function call of
 Corba interfaces are might lightweight than COM, because they're don't have reference counting. However, Corba interfaces doesn't have a type resolving methods (implemented via QueryInteface() in COM). For the future extensions, it's better to use QueryInterface to safely check if a feature is being supported by WS class. Otherwise a similar functionality should be introduced anyway.
 ===Mixing Corba and COM===
 Cocoa widgetset internally is using Corba interfaces. FPC compiler allows the mix of Corba and COM interfaces within the same unit, by switching {$interfaces} directive.
+==="as" vs QueryInterface()===
+Whenever a type-casting function checks for the widgetset implementation it's running QueryInterface() method of COM interfaces.
+
+There are two ways of doing that:
+1. explicitly call QueryInteface() and check the result of the method
+2. call "as" operator and let FPC handle the type casting. 
+the explicit call to QueryInterface() should be used, because "as" operator would fail with Invalid Cast operator, IF the interface is not implemented. Instead GetWSxxx would simply return ''nil''. This  should give the opportunity to LCL to provide some default implementation. However, if the check for returned nil is not performed, it the code would crash anyway. 
