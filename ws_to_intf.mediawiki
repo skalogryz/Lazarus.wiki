@@ -46,6 +46,8 @@ Expected downsides
    if not WSRegisterCustomPairSplitter then
      {$ifndef wsintf}
      RegisterWSComponent(TCustomPairSplitter, TWSCustomPairSplitter);
+     {$else}
+     ;
      {$endif}
    Done := True;
  end; 
