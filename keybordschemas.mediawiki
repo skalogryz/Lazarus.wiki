@@ -26,7 +26,7 @@ If tag omits, the file name is used as the name of the layout
 ==Planned Improvements==
 * allow to specify keyboard in a human-readable manner. (currently only keyboard codes must be specified and numeric flags for the modifier keys)
 ==Codes Table==
-The list of "code" are corresponding to the set of VK_ codes, that could be found in LCLIntf
+The list of "code" are corresponding to the set of VK_ codes, that could be found in '''LCLType'''
 
 todo: fill out the table
 {|
