@@ -23,3 +23,5 @@ In order to give the human-friendly name, one should create the "Name" tag in th
    <KeyMapping Count="258">
 The tag must have attribute "Value". The content of the attribute would be used as a display name for the user.
 If tag omits, the file name is used as the name of the layout
+==Planned Improvements==
+* allow to specify keyboard in a human-readable manner. (currently only keyboard codes must be specified and numeric flags for the modifier keys)
