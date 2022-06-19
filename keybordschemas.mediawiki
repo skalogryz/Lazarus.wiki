@@ -27,13 +27,22 @@ If tag omits, the file name is used as the name of the layout
 * allow to specify keyboard in a human-readable manner. (currently only keyboard codes must be specified and numeric flags for the modifier keys)
 ==Codes Table==
 The list of "code" are corresponding to the set of VK_ codes, that could be found in LCLIntf
+
+todo: fill out the table
 {|
 |Code
 |Key (US Layout)
+|Note
 |-
-|1
+|0
+|Unknown
+|Unused key action
+|-
+|9
+|Tab
 |
 |-
-|
+|27
+|Escape
 |
 |}
