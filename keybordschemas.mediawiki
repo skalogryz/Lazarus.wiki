@@ -1,0 +1,25 @@
+The branch introduces the support for the addition custom keyboard schemas.
+
+==Reasoning==
+The current "custom schemas" are hard-coded (see KeyMapping.pp). The only way to extend the list is to modify code. 
+
+It's easier if the the list of the schemas could be loaded externally. thus adding a new schema could be done without code changes
+==Changes Done==
+* Keyboard Schema dialog has been modified to load the list of custom keyboard schemas.
+* On the selection of the schema it's being saved as the keyboard layout.
+==Keyboard Schema Files==
+The (xml) files are identical to the Export/Import keyboard files create in the earlier change. The file contains the ENTIER keyboard layout.
+===Location===
+Configuration files must be located at either
+* ''%primary configuration%''/keyschema/
+* ''%secondary configuration dir%''/keyschema/
+The file name MUST have extension.xml. For example:
+  C:\Users\name\AppData\Local\lazarus\keyschema\visualstudio.xml 
+===Name of the Layout===
+In order to give the human-friendly name, one should create the "Name" tag in the XML keyboard file :
+ <?xml version="1.0" encoding="UTF-8"?>
+ <CONFIG>
+   <Name Value="Visual Studio"/>
+   <KeyMapping Count="258">
+The tag must have attribute "Value". The content of the attribute would be used as a display name for the user.
+If tag omits, the file name is used as the name of the layout
