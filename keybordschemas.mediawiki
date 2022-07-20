@@ -1,4 +1,6 @@
 The branch introduces the support for the addition custom keyboard schemas.
+==Other IDEs==
+*Visual Studio Code https://code.visualstudio.com/docs/getstarted/keybindings
 
 ==Reasoning==
 The current "custom schemas" are hard-coded (see KeyMapping.pp). The only way to extend the list is to modify code. 
