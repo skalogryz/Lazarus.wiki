@@ -1,7 +1,7 @@
 The branch introduces the support for the addition custom keyboard schemas.
 ==Other IDEs==
+*Visual Studio https://docs.microsoft.com/en-us/visualstudio/ide/productivity-shortcuts?view=vs-2022
 *Visual Studio Code https://code.visualstudio.com/docs/getstarted/keybindings
-
 ==Reasoning==
 The current "custom schemas" are hard-coded (see KeyMapping.pp). The only way to extend the list is to modify code. 
 
