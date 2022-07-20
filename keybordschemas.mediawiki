@@ -75,5 +75,68 @@ todo: fill out the table
 |Compile project/program
 |Build.Compile
 |
+|-
+|colspan=3|'''Debug'''
+|-
+|-
+|*Break at function
+|Debug.BreakatFunction
+|
+|-
+|*Break all
+|Debug.BreakAll
+|
+|-
+|*Delete all breakpoints
+|Debug.DeleteAllBreakpoints
+|
+|-
+|*Exceptions	
+|Debug.Exceptions
+|
+|-
+|*Quick watch
+|Debug.QuickWatch
+|
+|-
+|*Restart	
+|Debug.Restart
+|
+|-
+|*Run to cursor	
+|Debug.RunToCursor
+|
+|-
+|*Set next statement	
+|Debug.SetNextStatement
+|
+|-
+|*Start	
+|Debug.Start
+|
+|-
+|*Start without debugging	
+|Debug.StartWithoutDebugging
+|
+|-
+|*Step into	
+|Debug.StepInto
+|
+|-
+|*Step out	
+|Debug.StepOut
+|
+|-
+|Step over	
+|Debug.StepOver
+|
+|-
+|Stop debugging	
+|Debug.StopDebugging
+|
+|-
+|*Toggle breakpoint	
+|Debug.ToggleBreakpoin
+|
 |}
 *(VS) Run code analysis on solution
