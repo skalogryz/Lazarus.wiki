@@ -61,10 +61,19 @@ todo: fill out the table
 !VS 
 !VSCode
 |-
-||colspan=3
+|colspan=3|Build
 |-
 |-
-|Abort building
+|Build project/program
 |Build.BuildSolution
 |
+|-
+|Abort building
+|Build.Cancel
+|
+|-
+|Compile project/program
+|Build.Compile
+|
 |}
+*(VS) Run code analysis on solution
