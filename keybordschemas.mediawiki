@@ -61,7 +61,7 @@ todo: fill out the table
 !VS 
 !VSCode
 |-
-|colspan=3|Build
+|colspan=3|'''Build'''
 |-
 |-
 |Build project/program
