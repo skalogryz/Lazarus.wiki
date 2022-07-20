@@ -7,6 +7,7 @@ The branch introduces the support for the addition custom keyboard schemas.
 ** https://swifteducation.github.io/assets/pdfs/XcodeKeyboardShortcuts.pdf
 ** https://useyourloaf.com/blog/xcode-keyboard-shortcuts/
 *Android Studio https://developer.android.com/studio/intro/keyboard-shortcuts
+*ItelliJ IDEA https://www.jetbrains.com/help/idea/mastering-keyboard-shortcuts.html#choose-keymap
 ==Reasoning==
 The current "custom schemas" are hard-coded (see KeyMapping.pp). The only way to extend the list is to modify code. 
 
