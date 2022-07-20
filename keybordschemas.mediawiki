@@ -115,7 +115,7 @@ todo: fill out the table
 |Debug.Start
 |
 |-
-|*Start without debugging	
+|Run without debugging
 |Debug.StartWithoutDebugging
 |
 |-
@@ -127,11 +127,11 @@ todo: fill out the table
 |Debug.StepOut
 |
 |-
-|Step over	
+|*Step over	
 |Debug.StepOver
 |
 |-
-|Stop debugging	
+|*Stop debugging	
 |Debug.StopDebugging
 |
 |-
