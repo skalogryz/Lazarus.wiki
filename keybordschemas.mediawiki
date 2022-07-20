@@ -54,3 +54,17 @@ todo: fill out the table
 |Escape
 |
 |}
+
+== Commands Table==
+{|class="wikitable"
+!Lazarus
+!VS 
+!VSCode
+|-
+||colspan=3
+|-
+|-
+|Abort building
+|Build.BuildSolution
+|
+|}
