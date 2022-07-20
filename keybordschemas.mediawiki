@@ -3,6 +3,9 @@ The branch introduces the support for the addition custom keyboard schemas.
 *Visual Studio https://docs.microsoft.com/en-us/visualstudio/ide/productivity-shortcuts?view=vs-2022
 ** https://www.dofactory.com/visual-studio-shortcuts
 *Visual Studio Code https://code.visualstudio.com/docs/getstarted/keybindings
+*Xcode https://developer.apple.com/library/archive/documentation/IDEs/Conceptual/xcode_help-command_shortcuts/MenuCommands/MenuCommands014.html
+** https://swifteducation.github.io/assets/pdfs/XcodeKeyboardShortcuts.pdf
+** https://useyourloaf.com/blog/xcode-keyboard-shortcuts/
 ==Reasoning==
 The current "custom schemas" are hard-coded (see KeyMapping.pp). The only way to extend the list is to modify code. 
 
