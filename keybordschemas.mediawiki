@@ -95,15 +95,15 @@ todo: fill out the table
 |Debug.Exceptions
 |
 |-
-|*Quick watch
+|Toggle view Watches
 |Debug.QuickWatch
 |
 |-
-|*Restart	
+|Restart	
 |Debug.Restart
 |
 |-
-|*Run to cursor	
+|Run to cursor line
 |Debug.RunToCursor
 |
 |-
@@ -111,7 +111,7 @@ todo: fill out the table
 |Debug.SetNextStatement
 |
 |-
-|*Start	
+|Run program	
 |Debug.Start
 |
 |-
