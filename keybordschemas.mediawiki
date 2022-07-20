@@ -119,23 +119,23 @@ todo: fill out the table
 |Debug.StartWithoutDebugging
 |
 |-
-|*Step into	
+|Step into	
 |Debug.StepInto
 |
 |-
-|*Step out	
+|Step out	
 |Debug.StepOut
 |
 |-
-|*Step over	
+|Step over	
 |Debug.StepOver
 |
 |-
-|*Stop debugging	
+|Stop program	
 |Debug.StopDebugging
 |
 |-
-|*Toggle breakpoint	
+|Add break point
 |Debug.ToggleBreakpoin
 |
 |}
