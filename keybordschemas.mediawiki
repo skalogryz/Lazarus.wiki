@@ -140,3 +140,5 @@ todo: fill out the table
 |
 |}
 *(VS) Run code analysis on solution
+==Similar commands==
+* Add source breakpoint - adds a breakpoint and opens break point form right away. (It's menu option)
