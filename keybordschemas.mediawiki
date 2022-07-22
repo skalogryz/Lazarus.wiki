@@ -3,6 +3,7 @@ The branch introduces the support for the addition custom keyboard schemas.
 *Delphi
 **https://docwiki.embarcadero.com/RADStudio/Sydney/en/Default_Keyboard_Shortcuts#General_Keyboard_Shortcuts
 **https://delphi.fandom.com/wiki/Default_IDE_Shortcut_Keys
+**Cheatsheet: https://blogs.embarcadero.com/wp-content/uploads/2021/03/RAD-Studio-Keyboard-Shortcut-Cheatsheet-5661177.pdf
 *Visual Studio  https://docs.microsoft.com/en-us/visualstudio/ide/default-keyboard-shortcuts-in-visual-studio?view=vs-2022
 ** https://docs.microsoft.com/en-us/visualstudio/ide/productivity-shortcuts?view=vs-2022
 *Visual Studio Code https://code.visualstudio.com/docs/getstarted/keybindings
