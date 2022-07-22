@@ -6,6 +6,7 @@ The branch introduces the support for the addition custom keyboard schemas.
 **Cheatsheet: https://blogs.embarcadero.com/wp-content/uploads/2021/03/RAD-Studio-Keyboard-Shortcut-Cheatsheet-5661177.pdf
 *Visual Studio  https://docs.microsoft.com/en-us/visualstudio/ide/default-keyboard-shortcuts-in-visual-studio?view=vs-2022
 ** https://docs.microsoft.com/en-us/visualstudio/ide/productivity-shortcuts?view=vs-2022
+** (Visual C# 2005) http://www.keyxl.com/aaaaea0/177/Microsoft-Visual-Studio-C-net-software-keyboard-shortcuts.htm
 *Visual Studio Code https://code.visualstudio.com/docs/getstarted/keybindings
 *Xcode https://developer.apple.com/library/archive/documentation/IDEs/Conceptual/xcode_help-command_shortcuts/MenuCommands/MenuCommands014.html
 ** https://swifteducation.github.io/assets/pdfs/XcodeKeyboardShortcuts.pdf
